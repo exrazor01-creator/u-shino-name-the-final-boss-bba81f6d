@@ -34,6 +34,10 @@ assert 1 <= len(ENTRY) <= 60, f"entry is {len(ENTRY)} chars, must be 1-60"
 assert "\n" not in ENTRY, "entry must be a single line"
 assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
 assert len(ENTRY.split()) <= 3, "boss name must be one to three words"
+# The brief's first criterion: the whole entry is a name and nothing else —
+# no sentence, no slogan. Fail loudly if a stray verb or period slips in.
+assert "." not in ENTRY and ENTRY == ENTRY.upper(), \
+    "entry must be only the boss name, in title form"
 
 
 def main() -> None:
